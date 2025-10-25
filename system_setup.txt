@@ -1,0 +1,29 @@
+# ==== CONFIGURAÇÃO DO SISTEMA ====
+# Este script prepara o ambiente da Raspberry Pi 3 para rodar o sistema
+# de reconhecimento facial (com OpenCV, face_recognition e GPIO).
+
+# Atualiza pacotes do sistema 
+sudo apt update && sudo apt upgrade -y
+
+# Instala dependências do sistema para compilar o dlib e o face_recognition ---
+sudo apt install -y build-essential cmake gfortran \
+    libopenblas-dev liblapack-dev libatlas-base-dev \
+    libx11-dev libgtk-3-dev libboost-python-dev \
+    python3-dev python3-pip python3-venv
+
+# (Opcional, mas recomendado) instala suporte a câmeras USB
+sudo apt install -y libjpeg-dev libpng-dev libtiff-dev \
+    libavcodec-dev libavformat-dev libswscale-dev \
+    libv4l-dev v4l-utils
+
+# Cria e ativa ambiente virtual Python
+python3 -m venv venv
+source venv/bin/activate
+
+# --- Atualiza pip e wheel ---
+pip install --upgrade pip setuptools wheel
+
+# Instale as dependências do projeto
+pip install -r requirements.txt
+
+echo "Ambiente configurado. Execute: python3 src/main.py"

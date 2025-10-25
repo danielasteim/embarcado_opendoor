@@ -1,0 +1,8 @@
+venv/
+src/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+data/frame0.jpg
+data/frame1.jpg
+data/frame2.jpg
